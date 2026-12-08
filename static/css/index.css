@@ -670,3 +670,5 @@ details.more summary {
 }
 .pp-procs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pp-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Step 2 photo: shown near its native 367x220 size instead of stretched to fill the column */
+.pp-video { width: 100%; max-width: 380px; justify-self: center; aspect-ratio: 367 / 220; }
