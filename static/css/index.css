@@ -661,7 +661,7 @@ details.more summary {
 .pp.is-static .pp-bars b::after { width: var(--w); }
 .pp.is-static .pp-scrub i { width: 100%; }
 
-.task-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--panel); cursor: pointer; }
+.task-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--panel); }
 /* keep the player's grids from growing past its width on narrow screens */
 .pp-stage { grid-template-columns: minmax(0, 1fr); }
 .pp-scene { min-width: 0; }

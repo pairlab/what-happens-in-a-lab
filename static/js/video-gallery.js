@@ -35,7 +35,7 @@
     if (section) section.hidden = true;
   }
 
-  // ---------- Task cards: each shows its π0.5 success clip (hover or tap plays it) ----------
+  // ---------- Task cards: each shows its π0.5 success clip, playing while on screen ----------
   document.querySelectorAll(".task-card[data-task]").forEach(function (card) {
     var clip = (DATA.robot || []).find(function (c) {
       return c.src && c.task === card.dataset.task && c.outcome === "success" && /π0\.5/.test(c.policy || "");
@@ -48,6 +48,7 @@
     if (clip.poster) v.poster = clip.poster;
     var ph = card.querySelector(".media-placeholder");
     if (ph) card.replaceChild(v, ph); else card.insertBefore(v, card.firstChild);
+    if (observer) observer.observe(v); else v.autoplay = true;
   });
 
   // ---------- Human lab clips ----------

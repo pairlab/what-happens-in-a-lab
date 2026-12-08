@@ -703,13 +703,6 @@
     });
   });
 
-  // Play task clips on hover/tap once real <video> elements replace the placeholders
-  document.querySelectorAll('.task-card video').forEach(function (v) {
-    v.addEventListener('mouseenter', function () { v.play(); });
-    v.addEventListener('mouseleave', function () { v.pause(); });
-    v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
-  });
-
   // Fade sections in as they scroll into view (skipped when the visitor prefers reduced motion)
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var reveal = new IntersectionObserver(function (entries) {
