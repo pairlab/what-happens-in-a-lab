@@ -15,7 +15,9 @@
   <link rel="canonical" href="https://www.pair.toronto.edu/what-happens-in-a-lab/">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
@@ -111,15 +113,16 @@
   </div>
 </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <img class="teaser-img" src="./static/images/teaser.jpg"
-           alt="A general-purpose lab robot at a bench, surrounded by twelve lab procedures from the dataset (assembly, ultrasonication, powder batching, solution prep, spin coating, sputter coating, wafer cutting, ball milling, plasma cleaning, annealing, pipetting, spray coating) over a collage of first-person lab video frames.">
-      <h2 class="subtitle has-text-centered">
-        We recorded what materials researchers do at the bench, catalogued every action and object, and taught a
-        two-armed robot the ten most common ones.
-      </h2>
+<section class="lm" id="labs-merge" aria-label="Thirteen labs merging into one robot lab assistant">
+  <div class="lm-sticky">
+    <div class="lm-heads">
+      <h2 class="lm-head lm-head-a">13 labs. 30 hours of real lab work.</h2>
+      <h2 class="lm-head lm-head-b">One robot lab assistant.</h2>
+    </div>
+    <div class="lm-stage"></div>
+    <div class="lm-caps">
+      <p class="lm-cap lm-cap-a">21 researchers filmed their own procedures with a chest-mounted camera.</p>
+      <p class="lm-cap lm-cap-b">We counted what they do most, then taught a two-armed robot the ten most common action&ndash;object pairs.</p>
     </div>
   </div>
 </section>
@@ -189,46 +192,112 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Overview</h2>
 
-    <figure>
-      <img class="figure-img" src="./static/images/fig1_overview.jpg"
-           alt="Pipeline overview: chest-mounted camera, paired video and written procedure, VLM processing, and the robot platform, with example procedures such as spin coating and powder batching.">
-      <figcaption class="figure-caption">
-        <strong>Figure 1.</strong> (a) Researchers record procedures with a chest-mounted camera. (b) Each video is
-        paired with a written procedure. (c) A vision-language model (VLM) identifies the actions in each video.
-        (d) The most frequent actions guide which tasks a robot learns.
-      </figcaption>
-    </figure>
+    <div class="pp soft-panel" id="pipeline-player" aria-label="Data collection and learning pipeline">
+      <div class="pp-top">
+        <div class="pp-steps" role="tablist">
+          <button role="tab"><span class="pp-num">1</span>Record<span class="pp-bar"><i></i></span></button>
+          <button role="tab"><span class="pp-num">2</span>Footage + procedure<span class="pp-bar"><i></i></span></button>
+          <button role="tab"><span class="pp-num">3</span>Label with a VLM<span class="pp-bar"><i></i></span></button>
+          <button role="tab"><span class="pp-num">4</span>Teach a robot<span class="pp-bar"><i></i></span></button>
+        </div>
+        <button class="pp-play" type="button">Pause</button>
+      </div>
 
-    <div class="columns is-multiline" style="margin-top: 1.5rem;">
-      <div class="column is-half-tablet is-one-quarter-desktop">
-        <div class="step-card">
-          <span class="step-num">1</span>
-          <h4 class="title is-6">Record</h4>
-          <p>Researchers film their own procedures and write down every step.</p>
+      <div class="pp-stage">
+        <div class="pp-scene" role="tabpanel">
+          <div class="pp-split">
+            <figure class="pp-photo pp-capture"><img src="./static/images/pipeline/capture.jpg" alt="A chest-mounted camera worn by a researcher"><span class="pp-rec">REC</span></figure>
+            <div class="pp-procs">
+            <figure><img src="./static/images/pipeline/proc-spin-coating.jpg" alt="First-person view: spin coating"><figcaption>Spin coating</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-dissolution.jpg" alt="First-person view: dissolution prep"><figcaption>Dissolution prep</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-solution.jpg" alt="First-person view: solution prep"><figcaption>Solution prep</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-spray-coating.jpg" alt="First-person view: spray coating"><figcaption>Spray coating</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-pipetting.jpg" alt="First-person view: pipetting"><figcaption>Pipetting</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-ultrasonication.jpg" alt="First-person view: ultrasonication"><figcaption>Ultrasonication</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-assembly.jpg" alt="First-person view: assembly"><figcaption>Assembly</figcaption></figure>
+            <figure><img src="./static/images/pipeline/proc-powder-batching.jpg" alt="First-person view: powder batching"><figcaption>Powder batching</figcaption></figure>
+            </div>
+          </div>
+          <p class="pp-caption">Researchers wear a chest-mounted camera while doing their own procedures: 442 videos across 62 kinds of lab work.</p>
         </div>
-      </div>
-      <div class="column is-half-tablet is-one-quarter-desktop">
-        <div class="step-card">
-          <span class="step-num">2</span>
-          <h4 class="title is-6">Annotate</h4>
-          <p>A VLM labels each video with verb&ndash;object actions.</p>
+
+        <div class="pp-scene" role="tabpanel">
+          <div class="pp-split">
+            <figure class="pp-photo pp-video"><img src="./static/images/pipeline/footage.jpg" alt="First-person footage: pouring from a bottle into a glass cylinder">
+              <div class="pp-scrub"><i></i></div><span class="pp-time">0:00</span></figure>
+            <div class="pp-card">
+              <div class="pp-card-title">Written procedure</div>
+              <ol class="pp-type">
+              <li>Pick up glass cylinder</li>
+              <li>Open lid to acetonitrile bottle</li>
+              <li>Set lid down</li>
+              <li>Pick up acetonitrile bottle</li>
+              <li>Tip the bottle over, slowly pour its contents into the glass cylinder</li>
+              <li>Read the meniscus while pouring, aiming for 10 mL</li>
+              <li>Set acetonitrile bottle down</li>
+              <li>Close bottle with lid</li>
+              </ol>
+            </div>
+          </div>
+          <p class="pp-caption">Each video is paired with the researcher&rsquo;s own step-by-step protocol, which serves as ground truth.</p>
         </div>
-      </div>
-      <div class="column is-half-tablet is-one-quarter-desktop">
-        <div class="step-card">
-          <span class="step-num">3</span>
-          <h4 class="title is-6">Analyze</h4>
-          <p>Action counts across 13 labs show what matters most.</p>
+
+        <div class="pp-scene" role="tabpanel">
+          <div class="pp-flow">
+            <div class="pp-sheet">
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>0.0 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>0.5 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>1.0 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>1.5 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>2.0 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>2.5 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>3.0 s</span></figure>
+            <figure><img src="./static/images/pipeline/footage.jpg" alt=""><span>3.5 s</span></figure>
+            </div>
+            <div class="pp-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pp-chip">Vision-language<br>model</div>
+            <div class="pp-arrow" aria-hidden="true">&rarr;</div>
+            <ol class="pp-type pp-code">
+            <li>pick(glass cylinder)</li>
+            <li>open(bottle lid)</li>
+            <li>place(lid)</li>
+            <li>pick(acetonitrile bottle)</li>
+            <li>pour(acetonitrile, cylinder)</li>
+            <li>place(acetonitrile bottle)</li>
+            <li>close(bottle lid)</li>
+            </ol>
+          </div>
+          <p class="pp-caption">Frames sampled every 0.5 s are tiled into contact sheets, and the VLM lists every action as verb(object).</p>
         </div>
-      </div>
-      <div class="column is-half-tablet is-one-quarter-desktop">
-        <div class="step-card">
-          <span class="step-num">4</span>
-          <h4 class="title is-6">Teach a robot</h4>
-          <p>The top 10 action&ndash;object pairs are learned from teleoperated demos.</p>
+
+        <div class="pp-scene" role="tabpanel">
+          <div class="pp-split">
+            <ol class="pp-bars">
+            <li><span>dispense liquid</span><b style="--w: 100%"></b><em>410</em></li>
+            <li><span>pick pipette</span><b style="--w: 60%"></b><em>248</em></li>
+            <li><span>pick wafer</span><b style="--w: 55%"></b><em>227</em></li>
+            <li><span>pick tweezers</span><b style="--w: 55%"></b><em>224</em></li>
+            <li><span>pick spatula</span><b style="--w: 51%"></b><em>208</em></li>
+            <li><span>place powder</span><b style="--w: 50%"></b><em>206</em></li>
+            <li><span>place wafer</span><b style="--w: 40%"></b><em>165</em></li>
+            <li><span>pick powder</span><b style="--w: 39%"></b><em>161</em></li>
+            <li><span>scoop powder</span><b style="--w: 32%"></b><em>133</em></li>
+            <li><span>place pipette</span><b style="--w: 32%"></b><em>130</em></li>
+            </ol>
+            <figure class="pp-photo"><img src="./static/images/pipeline/robot.jpg" alt="The bimanual robot holding a spatula and a powder bottle"></figure>
+          </div>
+          <p class="pp-caption">Counting actions across every video picks the ten most common action&ndash;object pairs, which a two-armed robot then learns from demonstrations.</p>
         </div>
       </div>
     </div>
+    <noscript>
+      <img class="figure-img" src="./static/images/fig1_overview.jpg"
+           alt="Pipeline overview: chest-mounted camera, paired video and written procedure, VLM processing, and the robot platform, with example procedures such as spin coating and powder batching.">
+    </noscript>
+    <p class="figure-caption" style="margin-top: 0.75rem;">
+      <strong>Figure 1, animated.</strong> The data collection and learning pipeline. The written procedure is the example
+      shown to participants; the verb(object) actions illustrate the VLM&rsquo;s output format.
+    </p>
 
     <h3 class="title is-5" style="margin-top: 1.5rem;">Four levels of lab work</h3>
     <div class="hierarchy">
@@ -263,8 +332,12 @@
     <h2 class="title is-3 has-text-centered">The Lab Work Dataset</h2>
 
     <div class="columns">
-      <div class="column">
-        <div class="table-container">
+      <div class="column is-5">
+        <img class="figure-img" src="./static/images/teaser.jpg"
+             alt="A general-purpose lab robot at a bench, surrounded by twelve lab procedures from the dataset (assembly, ultrasonication, powder batching, solution prep, spin coating, sputter coating, wafer cutting, ball milling, plasma cleaning, annealing, pipetting, spray coating) over a collage of first-person lab video frames.">
+      </div>
+      <div class="column is-flex is-align-items-center">
+        <div class="table-container" style="width: 100%;">
           <table class="table is-fullwidth is-narrow">
             <tbody>
               <tr><th>Size</th><td>442 videos, 30.5 h, 21 researchers, 13 labs</td></tr>
@@ -278,6 +351,11 @@
       </div>
     </div>
 
+    <div class="vg-section" data-gallery>
+      <h3 class="title is-5">Watch the lab</h3>
+      <div class="vg-grid" id="human-videos"
+           data-placeholders="Spin coating|Dissolution preparation|Solution preparation|Spray coating|Pipetting|Ultrasonication|Assembly|Powder batching"></div>
+    </div>
   </div>
 </section>
 
@@ -315,7 +393,7 @@
       </p>
     </div>
 
-    <div class="pair-map" id="pair-map">
+    <div class="pair-map soft-panel" id="pair-map">
       <div class="pm-controls">
         <div class="seg" id="pm-view"><button class="is-active" data-v="network">Network</button><button data-v="matrix">Matrix</button></div>
         <div class="seg" id="pm-src"><button class="is-active" data-v="2">Found in video</button><button data-v="3">Written in protocols</button></div>
@@ -393,34 +471,34 @@
   <div class="container is-max-widescreen" style="margin-top: 0.75rem;">
     <div class="columns is-multiline is-mobile">
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Dispense liquid</div><div class="task-desc">Pour a vial into a cup.</div></div>
+        <div class="task-card" data-task="dispense-liquid"><div class="task-name">Dispense liquid</div><div class="task-desc">Pour a vial into a cup.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Pick pipette</div><div class="task-desc">Lift a pipette out of a cup.</div></div>
+        <div class="task-card" data-task="pick-pipette"><div class="task-name">Pick pipette</div><div class="task-desc">Lift a pipette out of a cup.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Pick wafer</div><div class="task-desc">Lift a flat wafer with tweezers.</div></div>
+        <div class="task-card" data-task="pick-wafer"><div class="task-name">Pick wafer</div><div class="task-desc">Lift a flat wafer with tweezers.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Pick tweezers</div><div class="task-desc">Pick tweezers off the table.</div></div>
+        <div class="task-card" data-task="pick-tweezers"><div class="task-name">Pick tweezers</div><div class="task-desc">Pick tweezers off the table.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Pick spatula</div><div class="task-desc">Pick a spatula off the table.</div></div>
+        <div class="task-card" data-task="pick-spatula"><div class="task-name">Pick spatula</div><div class="task-desc">Pick a spatula off the table.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Place powder</div><div class="task-desc">Pour powder onto weighing paper.</div></div>
+        <div class="task-card" data-task="place-powder"><div class="task-name">Place powder</div><div class="task-desc">Pour powder onto weighing paper.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Place wafer</div><div class="task-desc">Set a wafer into a container.</div></div>
+        <div class="task-card" data-task="place-wafer"><div class="task-name">Place wafer</div><div class="task-desc">Set a wafer into a container.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Pick powder bottle</div><div class="task-desc">Lift a powder bottle.</div></div>
+        <div class="task-card" data-task="pick-powder-bottle"><div class="task-name">Pick powder bottle</div><div class="task-desc">Lift a powder bottle.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Scoop powder</div><div class="task-desc">Scoop powder from a bottle.</div></div>
+        <div class="task-card" data-task="scoop-powder"><div class="task-name">Scoop powder</div><div class="task-desc">Scoop powder from a bottle.</div></div>
       </div>
       <div class="column is-half-mobile is-one-third-tablet is-one-fifth-desktop">
-        <div class="task-card"><div class="task-name">Place pipette</div><div class="task-desc">Stand a pipette in a cup.</div></div>
+        <div class="task-card" data-task="place-pipette"><div class="task-name">Place pipette</div><div class="task-desc">Stand a pipette in a cup.</div></div>
       </div>
     </div>
   </div>
@@ -428,7 +506,7 @@
   <div class="container is-max-widescreen" style="margin-top: 2rem;">
     <h3 class="title is-4" id="results">Results</h3>
     <p class="rb-hint">Click a task to see every teleoperation attempt and every autonomous trial.</p>
-    <div class="columns" id="results-browser">
+    <div class="columns soft-panel" id="results-browser">
       <div class="column is-7">
         <div class="rb-sort">Sort by
           <div class="select is-small"><select id="rb-sort" aria-label="Sort tasks">
@@ -494,6 +572,14 @@
       </figure>
     </details>
 
+    <div class="vg-section" data-gallery>
+      <h3 class="title is-5">Watch the robot</h3>
+      <div class="seg vg-filter" id="robot-filter" hidden>
+        <button class="is-active" data-v="all">All</button><button data-v="success">Successes</button><button data-v="failure">Failures</button>
+      </div>
+      <div class="vg-grid" id="robot-videos"
+           data-placeholders="Place pipette: success (S1/S2)|Dispense liquid: success (S3/S4)|Scoop powder: success (S5/S6)|Place pipette: lowered beside the cup|Dispense liquid: never pours|Scoop powder: misses the bottle"></div>
+    </div>
   </div>
 </section>
 
@@ -592,10 +678,14 @@
 </footer>
 
 <script src="./static/data/lab.js"></script>
+<script src="./static/data/videos.js"></script>
 <script src="./static/data/robot.js"></script>
 <script src="./static/data/pairs.js"></script>
 <script src="./static/js/results-browser.js"></script>
 <script src="./static/js/pair-map.js"></script>
+<script src="./static/js/labs-merge.js"></script>
+<script src="./static/js/video-gallery.js"></script>
+<script src="./static/js/pipeline-player.js"></script>
 <script>
   // Mobile navbar toggle
   document.querySelectorAll('.navbar-burger').forEach(function (burger) {
@@ -618,6 +708,17 @@
     v.addEventListener('mouseleave', function () { v.pause(); });
     v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
   });
+
+  // Fade sections in as they scroll into view (skipped when the visitor prefers reduced motion)
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    document.querySelectorAll('section.section > .container').forEach(function (el) {
+      el.classList.add('reveal');
+      reveal.observe(el);
+    });
+  }
 
   // Draft highlight toggle
   var draftToggle = document.getElementById('toggle-drafts');

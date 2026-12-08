@@ -46,6 +46,12 @@
 
   // Professor's rule: show a successful trial's recording if one exists, else a failed one.
   // Every evaluation trial was recorded, so there is always a clip to point to.
+  // A real clip from static/data/videos.js wins (success first, then failure).
+  function realClip(t) {
+    var clips = ((window.VIDEO_DATA && window.VIDEO_DATA.robot) || []).filter(function (c) { return c.src && c.task === t.id; });
+    return clips.find(function (c) { return c.outcome === "success"; }) || clips[0] || null;
+  }
+
   function robotVideo(t) {
     var supp = t.video ? " · Supp. Video " + t.video.success : "";
     for (var i = 0; i < MODELS.length; i++) {
@@ -103,9 +109,17 @@
         r.succ + "/" + r.n + "</strong> · " + time + cost + '</span></div><span class="strip">' + squares + "</span></div>";
     }).join("");
 
-    var clip = PUBLIC ? "" :
-      '<div class="media-placeholder is-' + v.kind + '"><span>' + esc(v.label) + "</span></div>" +
-      '<p class="rb-src" style="margin:0.25rem 0 0.75rem;">' + esc(v.source) + "</p>";
+    var real = realClip(t), clip;
+    if (real) {
+      clip = '<video class="rb-video" muted loop playsinline autoplay src="' + esc(real.src) + '"' +
+        (real.poster ? ' poster="' + esc(real.poster) + '"' : "") + "></video>" +
+        '<p class="rb-src" style="margin:0.25rem 0 0.75rem;">' + esc((real.outcome || "") + (real.policy ? " · " + real.policy : "") +
+        (real.trial ? ", trial " + real.trial : "") + (real.speed ? " · " + real.speed + "× speed" : "")) + "</p>";
+    } else {
+      clip = PUBLIC ? "" :
+        '<div class="media-placeholder is-' + v.kind + '"><span>' + esc(v.label) + "</span></div>" +
+        '<p class="rb-src" style="margin:0.25rem 0 0.75rem;">' + esc(v.source) + "</p>";
+    }
     document.getElementById("rb-detail").innerHTML = clip +
       '<h4 class="title is-5" style="margin-bottom:0.3rem;">' + esc(t.name) + "</h4>" +
       '<p style="font-size:0.88rem;">' + esc(t.desc) + '<br><span style="color:#666;">Success: ' + esc(t.success) + "</span></p>" +
