@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css?v=73102e6a">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=cbb38538">
+  <link rel="stylesheet" href="./static/css/index.css?v=e24b03b1">
 
   <script defer src="./static/js/fontawesome.all.min.js?v=c4198f8a"></script>
 </head>
@@ -450,15 +450,19 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Teaching a Robot Lab Tasks</h2>
 
-    <div class="columns">
-      <div class="column content">
-        <h4 class="title is-6">Setup</h4>
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="setup-name">Setup</div>
+        <div class="setup-def">The robot and how we taught it</div>
         <ul>
           <li>Two 6-DoF YAM arms, three cameras</li>
           <li>VR teleoperation (Meta Quest 3)</li>
           <li>~1 hour of demonstrations per task</li>
         </ul>
-        <h4 class="title is-6">Approaches</h4>
+      </div>
+      <div class="setup-card">
+        <div class="setup-name">Approaches</div>
+        <div class="setup-def">The policies we compared</div>
         <ul>
           <li>&pi;<sub>0.5</sub>, fine-tuned on all tasks or one task</li>
           <li>GPT-6.1 Sol and Dream-1, zero-shot (no demos)</li>
