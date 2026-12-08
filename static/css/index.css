@@ -248,6 +248,17 @@ body.hide-drafts .draft-banner { display: none; }
   padding: 0.3rem 0.45rem;
 }
 
+.hierarchy .tier-ex > span {
+  display: block;
+  padding-left: 0.8em;
+  text-indent: -0.8em;
+  line-height: 1.35;
+}
+
+.hierarchy .tier-ex > span + span {
+  margin-top: 0.3rem;
+}
+
 .hierarchy .arrow {
   align-self: center;
   color: #aaa;
